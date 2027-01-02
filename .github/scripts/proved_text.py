@@ -146,7 +146,8 @@ def compare(path, name, first, here):
 
 def main(argv):
     root = Path(argv[0]) if argv else ROOT
-    found = [(path, *it) for path in sorted(root.glob("stack/**/src/**/*.r[st]")) for it in marks(path.read_text())]
+    found = [(path, *it) for path in sorted((root / "stack").glob("**/src/**/*.r[st]"))
+             for it in marks(path.read_text())]
     wrong = [it for it in (compare(*each) for each in found) if it]
     if len(found) < FEWEST:
         wrong.append(f"only {len(found)} files hold proved text, but there were {FEWEST}")
